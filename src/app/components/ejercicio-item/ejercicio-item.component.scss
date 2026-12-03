@@ -4,13 +4,12 @@ ion-card {
   margin: 4px;
   border-radius: 12px;
   overflow: hidden;
-  transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Estilo dinámico para ejercicios favoritos */
 ion-card.ejercicio-favorito {
   border: 2px solid var(--ion-color-primary);
-  box-shadow: 0 0 8px rgba(184, 243, 74, 0.2);
+  box-shadow: 0 0 5px rgba(184, 243, 74, 0.15);
 }
 
 .imagen-ejercicio {

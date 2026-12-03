@@ -15,7 +15,8 @@ import {
   IonInput,
   IonSelect,
   IonSelectOption,
-  IonTextarea
+  IonTextarea,
+  ToastController
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
@@ -51,7 +52,9 @@ import { HeaderComponent } from '../components/header/header.component';
 })
 export class HomePage {
 
-  constructor() {
+  constructor(
+    private toastController: ToastController
+  ) {
     addIcons({ addOutline });
   }
 
@@ -149,7 +152,7 @@ export class HomePage {
     imagen: 'assets/ejercicios/pressbanca.jpg'
   };
 
-  agregarEjercicio(): void {
+  async agregarEjercicio(): Promise<void> {
 
     if (
       !this.nuevoEjercicio.nombre.trim() ||
@@ -186,6 +189,20 @@ export class HomePage {
       fechaRegistro: new Date().toISOString().slice(0, 10),
       imagen: 'assets/ejercicios/pressbanca.jpg'
     };
+
+    await this.mostrarToast();
+  }
+
+  async mostrarToast() {
+    const toast = await this.toastController.create({
+      message: '¡Ejercicio añadido correctamente!',
+      duration: 2000,
+      position: 'bottom',
+      color: 'success',
+      buttons: ['OK']
+    });
+
+    await toast.present();
   }
 
 }
