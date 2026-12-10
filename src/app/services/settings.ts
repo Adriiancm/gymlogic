@@ -1,4 +1,5 @@
 
+
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -7,7 +8,7 @@ import { Injectable } from '@angular/core';
 export class SettingsService {
 
   private darkMode: boolean = localStorage.getItem('darkMode') === null
-    ? true
+    ? window.matchMedia('(prefers-color-scheme: dark)').matches
     : localStorage.getItem('darkMode') === 'true';
 
   constructor() {
@@ -29,6 +30,12 @@ export class SettingsService {
   }
 
   private aplicarTema(): void {
-    document.body.classList.toggle('dark', this.darkMode);
+    const preferenciaGuardada = localStorage.getItem('darkMode');
+
+    document.body.classList.remove('dark', 'light');
+
+    if (preferenciaGuardada !== null) {
+      document.body.classList.add(this.darkMode ? 'dark' : 'light');
+    }
   }
 }

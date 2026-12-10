@@ -8,11 +8,10 @@
  * Colores para modo claro y modo oscuro
  */
 
+
 :root {
-  /* Tipografía */
   --ion-font-family: 'Montserrat', sans-serif;
 
-  /* Color principal: verde lima */
   --ion-color-primary: #B8F34A;
   --ion-color-primary-rgb: 184, 243, 74;
   --ion-color-primary-contrast: #171A1C;
@@ -20,7 +19,6 @@
   --ion-color-primary-shade: #a2d640;
   --ion-color-primary-tint: #c1f45c;
 
-  /* Color secundario: gris azulado */
   --ion-color-secondary: #64748B;
   --ion-color-secondary-rgb: 100, 116, 139;
   --ion-color-secondary-contrast: #FFFFFF;
@@ -29,7 +27,6 @@
   --ion-color-secondary-tint: #748398;
 }
 
-/* Configuración del color secundario para Ionic */
 .ion-color-secondary {
   --ion-color-base: var(--ion-color-secondary);
   --ion-color-base-rgb: var(--ion-color-secondary-rgb);
@@ -39,40 +36,44 @@
   --ion-color-tint: var(--ion-color-secondary-tint);
 }
 
-/* MODO OSCURO */
 body.dark {
   color-scheme: dark;
-
   --ion-background-color: #171A1C;
   --ion-text-color: #F5F7F2;
-
   --ion-card-background: #252B2D;
   --ion-item-background: #252B2D;
-
   --ion-toolbar-background: #171A1C;
   --ion-toolbar-color: #F5F7F2;
-
   --ion-border-color: #3B4244;
-
   --gymlog-surface: #252B2D;
   --gymlog-muted: #B8C0C2;
 }
 
-/* MODO CLARO */
-body:not(.dark) {
+body.light,
+body:not(.dark):not(.light) {
   color-scheme: light;
-
   --ion-background-color: #F4F6F2;
   --ion-text-color: #202522;
-
   --ion-card-background: #FFFFFF;
   --ion-item-background: #FFFFFF;
-
   --ion-toolbar-background: #FFFFFF;
   --ion-toolbar-color: #202522;
-
   --ion-border-color: #DDE2DC;
-
   --gymlog-surface: #FFFFFF;
   --gymlog-muted: #68736B;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.dark):not(.light) {
+    color-scheme: dark;
+    --ion-background-color: #171A1C;
+    --ion-text-color: #F5F7F2;
+    --ion-card-background: #252B2D;
+    --ion-item-background: #252B2D;
+    --ion-toolbar-background: #171A1C;
+    --ion-toolbar-color: #F5F7F2;
+    --ion-border-color: #3B4244;
+    --gymlog-surface: #252B2D;
+    --gymlog-muted: #B8C0C2;
+  }
 }
