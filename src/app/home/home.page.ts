@@ -1,4 +1,3 @@
-
 import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +17,7 @@ import {
   IonTextarea,
   IonSkeletonText,
   IonLabel,
+  AlertController,
   ToastController
 } from '@ionic/angular';
 
@@ -60,6 +60,7 @@ export class HomePage {
 
   constructor(
     private toastController: ToastController,
+    private alertController: AlertController,
     private cdr: ChangeDetectorRef
   ) {
     addIcons({ addOutline });
@@ -105,7 +106,7 @@ export class HomePage {
     {
       id: 4,
       nombre: 'Peso muerto',
-      grupoMuscular: 'Espalda y piernas',
+      grupoMuscular: 'Espalda',
       dificultad: 'Avanzado',
       descripcion: 'Trabaja la espalda y los glúteos.',
       favorito: false,
@@ -166,7 +167,6 @@ export class HomePage {
   };
 
   async agregarEjercicio(): Promise<void> {
-
     if (
       !this.nuevoEjercicio.nombre.trim() ||
       !this.nuevoEjercicio.grupoMuscular
@@ -174,13 +174,37 @@ export class HomePage {
       return;
     }
 
+    const alert = await this.alertController.create({
+      header: 'Confirmar ejercicio',
+      message: '¿Quieres guardar este ejercicio?',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          handler: () => {
+            this.limpiarFormulario();
+          }
+        },
+        {
+          text: 'Aceptar',
+          role: 'confirm',
+          handler: async () => {
+            await this.guardarEjercicio();
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
+  async guardarEjercicio(): Promise<void> {
     const imagenes: { [grupo: string]: string } = {
       'Pecho': 'assets/ejercicios/pressbanca.jpg',
       'Piernas': 'assets/ejercicios/sentadilla.jpg',
       'Brazos': 'assets/ejercicios/curlbiceps.jpg',
       'Espalda': 'assets/ejercicios/jalonalpecho.jpg',
-      'Hombros': 'assets/ejercicios/press militar.jpg',
-      'Espalda y piernas': 'assets/ejercicios/peso muerto.jpg'
+      'Hombros': 'assets/ejercicios/press militar.jpg'
     };
 
     const ejercicio: Ejercicio = {
@@ -190,8 +214,15 @@ export class HomePage {
         'assets/ejercicios/pressbanca.jpg'
     };
 
-    this.listaDeEjercicios.unshift(ejercicio);
+    this.listaDeEjercicios = [ejercicio, ...this.listaDeEjercicios];
 
+    this.limpiarFormulario();
+    this.cdr.detectChanges();
+
+    await this.mostrarToast();
+  }
+
+  limpiarFormulario(): void {
     this.nuevoEjercicio = {
       id: 0,
       nombre: '',
@@ -203,10 +234,10 @@ export class HomePage {
       imagen: 'assets/ejercicios/pressbanca.jpg'
     };
 
-    await this.mostrarToast();
+    this.cdr.detectChanges();
   }
 
-  async mostrarToast() {
+  async mostrarToast(): Promise<void> {
     const toast = await this.toastController.create({
       message: '¡Ejercicio añadido correctamente!',
       duration: 2000,
@@ -219,4 +250,3 @@ export class HomePage {
   }
 
 }
-
