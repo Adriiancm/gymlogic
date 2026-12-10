@@ -1,27 +1,69 @@
 
+
 <app-header></app-header>
 
 <ion-content class="ion-padding">
 
   <h1>Mis ejercicios</h1>
 
-  <!-- LISTA DE EJERCICIOS -->
-  <ion-grid>
-    <ion-row>
-      <ion-col
-        size="6"
-        size-md="3"
-        *ngFor="let ejercicio of listaDeEjercicios">
+  <div *ngIf="cargando">
+    <ion-grid>
+      <ion-row>
+        <ion-col
+          size="12"
+          size-sm="6"
+          size-lg="3"
+          *ngFor="let ejercicio of listaDeEjercicios">
 
-        <app-ejercicio-item
-          [ejercicio]="ejercicio">
-        </app-ejercicio-item>
+          <ion-list>
+            <ion-item lines="none">
+              <ion-label>
+                <ion-skeleton-text
+                  [animated]="true"
+                  style="width: 100%; height: 140px;">
+                </ion-skeleton-text>
 
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+                <ion-skeleton-text
+                  [animated]="true"
+                  style="width: 80%; height: 16px; margin-top: 10px;">
+                </ion-skeleton-text>
 
-  <!-- FORMULARIO PARA AÑADIR EJERCICIOS -->
+                <ion-skeleton-text
+                  [animated]="true"
+                  style="width: 60%; height: 12px;">
+                </ion-skeleton-text>
+
+                <ion-skeleton-text
+                  [animated]="true"
+                  style="width: 90%; height: 12px;">
+                </ion-skeleton-text>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div *ngIf="!cargando">
+    <ion-grid>
+      <ion-row>
+        <ion-col
+          size="12"
+          size-sm="6"
+          size-lg="3"
+          *ngFor="let ejercicio of listaDeEjercicios">
+
+          <app-ejercicio-item
+            [ejercicio]="ejercicio">
+          </app-ejercicio-item>
+
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
   <h2>Añadir nuevo ejercicio</h2>
 
   <ion-list>

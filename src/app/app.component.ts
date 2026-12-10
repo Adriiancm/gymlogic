@@ -10,6 +10,8 @@ import {
   heartOutline
 } from 'ionicons/icons';
 
+import { SettingsService } from './services/settings';
+
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -17,7 +19,7 @@ import {
 })
 export class AppComponent {
 
-  constructor() {
+  constructor(private settingsService: SettingsService) {
     addIcons({
       barbellOutline,
       settingsOutline,

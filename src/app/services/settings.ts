@@ -1,3 +1,4 @@
+
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -5,7 +6,9 @@ import { Injectable } from '@angular/core';
 })
 export class SettingsService {
 
-  private darkMode = true;
+  private darkMode: boolean = localStorage.getItem('darkMode') === null
+    ? true
+    : localStorage.getItem('darkMode') === 'true';
 
   constructor() {
     this.aplicarTema();
@@ -17,6 +20,7 @@ export class SettingsService {
 
   setDarkMode(enable: boolean): void {
     this.darkMode = enable;
+    localStorage.setItem('darkMode', String(enable));
     this.aplicarTema();
   }
 

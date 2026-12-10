@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -16,6 +16,8 @@ import {
   IonSelect,
   IonSelectOption,
   IonTextarea,
+  IonSkeletonText,
+  IonLabel,
   ToastController
 } from '@ionic/angular';
 
@@ -46,16 +48,27 @@ import { HeaderComponent } from '../components/header/header.component';
     IonSelect,
     IonSelectOption,
     IonTextarea,
+    IonSkeletonText,
+    IonLabel,
     EjercicioItemComponent,
     HeaderComponent
   ]
 })
 export class HomePage {
 
+  cargando: boolean = true;
+
   constructor(
-    private toastController: ToastController
+    private toastController: ToastController,
+    private cdr: ChangeDetectorRef
   ) {
     addIcons({ addOutline });
+
+    setTimeout(() => {
+      this.cargando = false;
+      this.cdr.detectChanges();
+      console.log('Carga finalizada');
+    }, 2000);
   }
 
   listaDeEjercicios: Ejercicio[] = [
@@ -206,3 +219,4 @@ export class HomePage {
   }
 
 }
+
