@@ -1,3 +1,4 @@
+
 <app-header></app-header>
 
 <ion-content class="ion-padding">
@@ -44,7 +45,7 @@
     </ion-grid>
   </div>
 
-  <div *ngIf="!cargando">
+  <div *ngIf="!cargando" #rejillaEjercicios>
     <ion-grid>
       <ion-row>
         <ion-col
@@ -54,7 +55,8 @@
           *ngFor="let ejercicio of listaDeEjercicios">
 
           <app-ejercicio-item
-            [ejercicio]="ejercicio">
+            [ejercicio]="ejercicio"
+            (eliminar)="eliminarEjercicio($event)">
           </app-ejercicio-item>
 
         </ion-col>

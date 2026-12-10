@@ -1,6 +1,7 @@
 
+
 <ng-container *ngIf="ejercicio as item">
-  <ion-card [class.ejercicio-favorito]="item.favorito">
+  <ion-card #card [class.ejercicio-favorito]="item.favorito">
 
     <ion-img
       [src]="item.imagen"

@@ -1,4 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+
+import { Component, ChangeDetectorRef, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -18,7 +19,8 @@ import {
   IonSkeletonText,
   IonLabel,
   AlertController,
-  ToastController
+  ToastController,
+  AnimationController
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
@@ -56,18 +58,31 @@ import { HeaderComponent } from '../components/header/header.component';
 })
 export class HomePage {
 
+  @ViewChild('rejillaEjercicios', { read: ElementRef })
+  rejillaEjercicios!: ElementRef<HTMLElement>;
+
   cargando: boolean = true;
 
   constructor(
     private toastController: ToastController,
     private alertController: AlertController,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private animationCtrl: AnimationController
   ) {
     addIcons({ addOutline });
 
-    setTimeout(() => {
+    setTimeout(async () => {
       this.cargando = false;
       this.cdr.detectChanges();
+
+      const animacion = this.animationCtrl.create()
+        .addElement(this.rejillaEjercicios.nativeElement)
+        .duration(700)
+        .fromTo('opacity', '0', '1')
+        .fromTo('transform', 'translateY(20px)', 'translateY(0)');
+
+      await animacion.play();
+
       console.log('Carga finalizada');
     }, 2000);
   }
@@ -165,6 +180,23 @@ export class HomePage {
     fechaRegistro: new Date().toISOString().slice(0, 10),
     imagen: 'assets/ejercicios/pressbanca.jpg'
   };
+
+  async eliminarEjercicio(id: number): Promise<void> {
+    this.listaDeEjercicios = this.listaDeEjercicios.filter(
+      ejercicio => ejercicio.id !== id
+    );
+
+    this.cdr.detectChanges();
+
+    const toast = await this.toastController.create({
+      message: '¡Ejercicio eliminado correctamente!',
+      duration: 2000,
+      position: 'bottom',
+      color: 'success'
+    });
+
+    await toast.present();
+  }
 
   async agregarEjercicio(): Promise<void> {
     if (
